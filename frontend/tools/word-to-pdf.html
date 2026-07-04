@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Word to PDF - ConvertHub</title>
+<style>
+body{font-family:Arial;background:#f4f6f9;text-align:center;padding:50px}
+.card{max-width:600px;margin:auto;background:#fff;padding:30px;border-radius:15px}
+button{background:#2563eb;color:#fff;padding:12px 20px;border:none;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Word to PDF</h1>
+
+<input type="file" id="file"><br><br>
+
+<button onclick="upload()">Convert</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+async function upload() {
+    const file = document.getElementById('file').files[0];
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const response = await fetch('/api/word-to-pdf', {
+        method:'POST',
+        body:formData
+    });
+
+    const data = await response.json();
+
+    document.getElementById('result').innerHTML =
+        JSON.stringify(data);
+}
+</script>
+</body>
+</html>

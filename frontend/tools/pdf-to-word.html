@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Word - ConvertHub</title>
+    <style>
+        body{
+            font-family:Arial,sans-serif;
+            background:#f4f6f9;
+            text-align:center;
+            padding:50px;
+        }
+        .card{
+            max-width:600px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 3px 10px rgba(0,0,0,.1);
+        }
+        button{
+            background:#2563eb;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            border-radius:8px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>PDF to Word</h1>
+    <p>Upload a PDF document to convert it into Word format.</p>
+
+    <input type="file" id="file"><br><br>
+
+    <button onclick="upload()">Convert</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+async function upload() {
+    const file = document.getElementById('file').files[0];
+
+    if (!file) {
+        alert('Select a PDF file');
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const response = await fetch('/api/pdf-to-word', {
+        method: 'POST',
+        body: formData
+    });
+
+    const data = await response.json();
+document.getElementById('result').innerHTML = `
+    <p style="color:green;">
+        ${data.message}
+    </p>
+
+    <a href="${data.download_url}">
+        Download Converted File
+    </a>
+`;
+}
+</script>
+</body>
+</html>

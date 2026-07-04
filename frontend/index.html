@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConvertHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+        }
+
+        header {
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+        }
+
+        header p {
+            margin-top: 10px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .search-box {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .search-box input {
+            width: 70%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .tool-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tool-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .tool-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .tool-card button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .tool-card button:hover {
+            background: #1d4ed8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ConvertHub</h1>
+    <p>Convert, Compress and Edit Files Online</p>
+</header>
+
+<div class="container">
+
+    <div class="search-box">
+        <input type="text" placeholder="Search tools...">
+    </div>
+
+    <div class="tools-grid">
+
+        <div class="tool-card">
+            <h3>PDF to Word</h3>
+            <p>Convert PDF files into editable Word documents.</p>
+            <button onclick="openTool('pdf-to-word.html')">Open Tool</button>
+        </div>
+
+        <div class="tool-card">
+            <h3>Word to PDF</h3>
+            <p>Convert DOCX files into PDF format.</p>
+            <button onclick="openTool('word-to-pdf.html')">Open Tool</button>
+        </div>
+
+        <div class="tool-card">
+            <h3>Merge PDF</h3>
+            <p>Combine multiple PDF files into one document.</p>
+            <button onclick="openTool('merge-pdf.html')">Open Tool</button>
+        </div>
+
+        <div class="tool-card">
+            <h3>Compress PDF</h3>
+            <p>Reduce PDF size while maintaining quality.</p>
+            <button onclick="openTool('compress-pdf.html')">Open Tool</button>
+        </div>
+
+        <div class="tool-card">
+            <h3>JPG to PDF</h3>
+            <p>Convert image files into PDF documents.</p>
+            <button onclick="openTool('jpg-to-pdf.html')">Open Tool</button>
+        </div>
+
+        <div class="tool-card">
+            <h3>PDF to JPG</h3>
+            <p>Extract PDF pages as images.</p>
+            <button onclick="openTool('pdf-to-jpg.html')">Open Tool</button>
+        </div>
+
+        <div class="tool-card">
+            <h3>Excel to PDF</h3>
+            <p>Convert spreadsheets to PDF format.</p>
+            <button onclick="openTool('excel-to-pdf.html')">Open Tool</button>
+        </div>
+
+        <div class="tool-card">
+            <h3>AI PDF Summarizer</h3>
+            <p>Generate summaries from PDF documents.</p>
+            <button onclick="openTool('ai-pdf-summarizer.html')">Open Tool</button>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 ConvertHub. All rights reserved.</p>
+</footer>
+
+<script>
+function openTool(page) {
+    window.location.href = "/tools/" + page;
+}
+</script>
+
+</body>
+</html>
